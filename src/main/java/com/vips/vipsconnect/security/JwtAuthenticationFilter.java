@@ -26,7 +26,11 @@ public class    JwtAuthenticationFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
-
+        String path = request.getRequestURI();
+        if (path.equals("/login") || path.equals("/signup")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
         System.out.println("JWT FILTER TRIGGERED: " + request.getMethod() + " " + request.getRequestURI());
 
         String header = request.getHeader("Authorization");
