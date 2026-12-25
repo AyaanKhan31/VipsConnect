@@ -12,8 +12,12 @@ import java.util.Date;
 @Component
 public class JwtTokenProvider {
 
-    private final String jwtSecret = "ThisIsASecretKeyForJWTSigningThatShouldBeLongEnough123!";
-    private final Key key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+    private final Key key;
+
+    public JwtTokenProvider(
+            @org.springframework.beans.factory.annotation.Value("${JWT_SECRET}") String jwtSecret) {
+        this.key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+    }
     private final long EXPIRATION_TIME = 86400000; // 1 day
 
     public String generateToken(String email, String role) {
