@@ -37,7 +37,6 @@ public class    JwtAuthenticationFilter extends OncePerRequestFilter {
 
         if (header != null && header.startsWith("Bearer ")) {
             String token = header.substring(7);
-            System.out.println("Token received: " + token);
 
             try {
                 if (jwtTokenProvider.validateToken(token)) {

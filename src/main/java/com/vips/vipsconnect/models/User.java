@@ -13,6 +13,8 @@ public class User {
     private String email;
     private String password;
     private String role; // either "STUDENT" or "TEACHER"
+    private String course; // students only, for example "MCA"
+    private Integer semester; // students only
 
     // Getters and setters
 
@@ -65,5 +67,21 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
+    }
+
+    public Integer getSemester() {
+        return semester;
+    }
+
+    public void setSemester(Integer semester) {
+        this.semester = semester;
     }
 }
