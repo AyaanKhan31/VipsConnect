@@ -14,10 +14,12 @@ public class Announcement {
     private Long id;  // This is the primary key
 
     private String title;
+    @Column(length = 4000)
     private String content;
     private LocalDateTime createdAt;
 
     private String postedByEmail; // Reference to the teacher who posted it (can be User entity)
+    private String postedByName;
 
     public Announcement() {}
 
@@ -70,4 +72,11 @@ public class Announcement {
         this.id = id;
     }
 
+    public String getPostedByName() {
+        return postedByName;
+    }
+
+    public void setPostedByName(String postedByName) {
+        this.postedByName = postedByName;
+    }
 }
