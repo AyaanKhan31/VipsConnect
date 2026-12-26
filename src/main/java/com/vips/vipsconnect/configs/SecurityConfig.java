@@ -34,8 +34,13 @@ public class SecurityConfig {
                         // Lets real error codes reach the app instead of turning into 401.
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/signup", "/login").permitAll()
-                        // Everyone who is logged in can read. Only teachers can add or delete.
+                        // Everyone who is logged in can read.
                         .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
+                        // Students can also use these.
+                        .requestMatchers(HttpMethod.POST, "/api/leaves", "/api/ai/leave-letter", "/api/ai/ask")
+                        .authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/api/leaves/*").authenticated()
+                        // Everything else is for teachers: adding, deleting and deciding.
                         .requestMatchers("/api/**").hasRole("TEACHER")
                         .anyRequest().authenticated()
                 )
