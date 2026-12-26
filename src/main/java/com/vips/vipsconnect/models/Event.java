@@ -15,6 +15,7 @@ public class Event {
     private String title;
     private String description;
     private LocalDateTime eventDate;
+    private String place;
     private String createdByEmail;
 
     public Event() {
@@ -70,6 +71,12 @@ public class Event {
     public Long getId() {
         return id;
     }
+
+    public String getPlace() {
+        return place;
+    }
+
+    public void setPlace(String place) {
+        this.place = place;
+    }
 }
-
-

@@ -15,6 +15,8 @@ public class Alumni {
     private String name;
     private int graduationYear;
     private String profileLink;
+    private String work; // for example "Java developer at Infosys"
+    private String createdByEmail;
 
     // No-argument constructor
     public Alumni() {
@@ -59,5 +61,21 @@ public class Alumni {
 
     public void setProfileLink(String profileLink) {
         this.profileLink = profileLink;
+    }
+
+    public String getWork() {
+        return work;
+    }
+
+    public void setWork(String work) {
+        this.work = work;
+    }
+
+    public String getCreatedByEmail() {
+        return createdByEmail;
+    }
+
+    public void setCreatedByEmail(String createdByEmail) {
+        this.createdByEmail = createdByEmail;
     }
 }

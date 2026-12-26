@@ -12,6 +12,9 @@ public class CourseMaterial {
 
     private String title;
     private String fileUrl;
+    private String subject;
+    private String course;
+    private Integer semester;
     private String uploadedByEmail;
 
     public CourseMaterial(Long id, String title, String fileUrl, String uploadedByEmail) {
@@ -58,5 +61,28 @@ public class CourseMaterial {
     public Long getId() {
         return id;
     }
-}
 
+    public String getSubject() {
+        return subject;
+    }
+
+    public void setSubject(String subject) {
+        this.subject = subject;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
+    }
+
+    public Integer getSemester() {
+        return semester;
+    }
+
+    public void setSemester(Integer semester) {
+        this.semester = semester;
+    }
+}
