@@ -33,7 +33,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Lets real error codes reach the app instead of turning into 401.
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers("/signup", "/login").permitAll()
+                        .requestMatchers("/signup", "/login", "/forgot-password", "/reset-password").permitAll()
                         // Everyone who is logged in can read.
                         .requestMatchers(HttpMethod.GET, "/api/**").authenticated()
                         // Students can also use these.
